@@ -10,3 +10,9 @@ Este proyecto sigue la fase descendente de la Metodología en V, la cual garanti
 * **Diseño de Módulos (Module Design):** Se detallan la lógica interna, algoritmos y modelos de datos de cada aplicación o módulo. Aquí estructuramos la APP de registro, el inicio de sesión y la configuración del panel de administración (Django Admin).
 * **Punto de Inflexión:** Transición de la planificación pura a la ejecución técnica.
 * **Codificación (Coding):** Construcción del código fuente y desarrollo del proyecto, comenzando por la inicialización de contenedores y configuración del framework.
+## Cómo ejecutar este proyecto
+Este proyecto está virtualizado con Docker para garantizar que el entorno sea idéntico en cualquier máquina.
+
+1. Asegúrate de tener Docker Desktop ejecutándose.
+2. Abre la terminal en la raíz del proyecto y ejecuta: `docker-compose up --build`
+3. Accede al sistema desde tu navegador en: `http://localhost:8000`
