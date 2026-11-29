@@ -41,6 +41,8 @@ INSTALLED_APPS = [
     'django_vite',
 ]
 
+STATIC_ROOT = BASE_DIR / "staticfiles"
+
 # Configuracion de Vite.js
 DJANGO_VITE = {
     "default": {
