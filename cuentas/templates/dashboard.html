@@ -1,28 +1,36 @@
 {% extends 'base.html' %}
 
 {% block content %}
-    <h3>Panel de Control</h3>
-    
-    <!-- Lógica de renderizado según los roles (Requisito B.8) -->
-    {% if es_admin %}
-        <div style="background-color: #ffcccc; padding: 10px;">
-            <h4>Sección del Administrador</h4>
-            <p>Tienes acceso total. Puedes gestionar la base de datos y usuarios.</p>
-        </div>
-    {% elif es_gestor %}
-        <div style="background-color: #ccffcc; padding: 10px;">
-            <h4>Sección del Gestor</h4>
-            <p>Puedes editar contenido y gestionar algunas métricas del sistema.</p>
-        </div>
-    {% elif es_usuario %}
-        <div style="background-color: #ccccff; padding: 10px;">
-            <h4>Sección del Usuario</h4>
-            <p>Bienvenido a tu perfil estándar. Aquí puedes ver tu información.</p>
-        </div>
-    {% else %}
-        <div style="background-color: #f0f0f0; padding: 10px;">
-            <h4>Usuario sin grupo asignado</h4>
-            <p>Comunícate con el Administrador para que te asigne un rol.</p>
-        </div>
-    {% endif %}
+<div class="page-header">
+    <h2>Panel de Control Central</h2>
+    <p>Módulos habilitados según el nivel de privilegios asignado en el sistema.</p>
+</div>
+
+{% if es_admin %}
+<div class="role-card role-admin">
+    <h3>Sección del Administrador</h3>
+    <p>Tienes acceso total al núcleo del sistema. Puedes gestionar la base de datos, configurar nodos de red, administrar usuarios y asignar roles de permisos.</p>
+</div>
+{% endif %}
+
+{% if es_gestor %}
+<div class="role-card role-gestor">
+    <h3>Sección del Gestor</h3>
+    <p>Tienes acceso a la supervisión operativa, revisión de reportes de red y administración de solicitudes de clientes.</p>
+</div>
+{% endif %}
+
+{% if es_usuario %}
+<div class="role-card role-usuario">
+    <h3>Sección del Usuario</h3>
+    <p>Bienvenido a tu portal de autogestión. Aquí puedes consultar el estado de tu servicio y tickets activos.</p>
+</div>
+{% endif %}
+
+{% if not es_admin and not es_gestor and not es_usuario %}
+<div class="role-card">
+    <h3>Acceso Básico (Visitante Autenticado)</h3>
+    <p>Tu cuenta aún no tiene un grupo operativo asignado. Contacta al Administrador para habilitar tus permisos.</p>
+</div>
+{% endif %}
 {% endblock %}

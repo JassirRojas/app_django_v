@@ -1,12 +1,171 @@
-{% extends 'base.html' %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Acceso al Sistema - NexoWISP</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+        body {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: radial-gradient(circle at 20% 20%, #16324f 0%, #0b192c 55%, #060d17 100%);
+            overflow: hidden;
+            position: relative;
+            color: #e2e8f0;
+        }
+        body::before {
+            content: "";
+            position: absolute;
+            width: 150%;
+            height: 150%;
+            background-image: 
+                radial-gradient(rgba(56, 189, 248, 0.18) 1px, transparent 1px),
+                linear-gradient(115deg, transparent 40%, rgba(14, 165, 233, 0.12) 45%, rgba(249, 115, 22, 0.10) 50%, transparent 55%);
+            background-size: 40px 40px, 100% 100%;
+            pointer-events: none;
+        }
+        .login-container {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            max-width: 390px;
+            padding: 40px 32px;
+            background: rgba(15, 23, 42, 0.72);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(148, 163, 184, 0.2);
+            border-radius: 14px;
+            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.55);
+            text-align: center;
+        }
+        .icon-header {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 64px;
+            height: 64px;
+            margin-bottom: 14px;
+            border-radius: 50%;
+            background: rgba(56, 189, 248, 0.1);
+            border: 1px solid rgba(56, 189, 248, 0.35);
+            color: #38bdf8;
+        }
+        .system-title {
+            font-size: 1.35rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            color: #f8fafc;
+            margin-bottom: 4px;
+        }
+        .system-subtitle {
+            font-size: 0.82rem;
+            color: #94a3b8;
+            margin-bottom: 28px;
+        }
+        .form-group {
+            margin-bottom: 16px;
+            text-align: left;
+        }
+        input[type="text"],
+        input[type="password"] {
+            width: 100%;
+            padding: 13px 16px;
+            background: rgba(15, 23, 42, 0.85);
+            border: 1px solid rgba(148, 163, 184, 0.35);
+            border-radius: 8px;
+            color: #f1f5f9;
+            font-size: 0.95rem;
+            outline: none;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+        input[type="text"]::placeholder,
+        input[type="password"]::placeholder {
+            color: #94a3b8;
+        }
+        input[type="text"]:focus,
+        input[type="password"]:focus {
+            border-color: #38bdf8;
+            box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.15);
+        }
+        .btn-submit {
+            width: 100%;
+            margin-top: 8px;
+            padding: 13px;
+            background: transparent;
+            border: 1px solid #38bdf8;
+            border-radius: 25px;
+            color: #38bdf8;
+            font-size: 0.98rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.25s ease;
+        }
+        .btn-submit:hover {
+            background: #0284c7;
+            border-color: #0284c7;
+            color: #ffffff;
+            box-shadow: 0 4px 15px rgba(2, 132, 199, 0.4);
+        }
+        .error-msg {
+            background: rgba(239, 68, 68, 0.15);
+            border: 1px solid rgba(239, 68, 68, 0.4);
+            color: #fca5a5;
+            font-size: 0.83rem;
+            padding: 10px;
+            border-radius: 6px;
+            margin-bottom: 16px;
+        }
+        .footer-note {
+            margin-top: 22px;
+            font-size: 0.78rem;
+            color: #94a3b8;
+            line-height: 1.4;
+        }
+        .footer-note span {
+            color: #f8fafc;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+    <div class="login-container">
+        <div class="icon-header">
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                <circle cx="12" cy="7" r="4"></circle>
+            </svg>
+        </div>
+        <h1 class="system-title">Portal de Gestión WISP</h1>
+        <p class="system-subtitle">Control de Acceso y Operaciones de Red</p>
 
-{% block content %}
-    <h3>Iniciar Sesión</h3>
-    
-    <!-- Formulario de login seguro con token CSRF contra ataques -->
-    <form method="POST">
-        {% csrf_token %}
-        {{ form.as_p }}
-        <button type="submit">Entrar</button>
-    </form>
-{% endblock %}
+        {% if form.errors %}
+        <div class="error-msg">
+            Credenciales inválidas. Verifica tu usuario y contraseña.
+        </div>
+        {% endif %}
+
+        <form method="post">
+            {% csrf_token %}
+            <div class="form-group">
+                <input type="text" name="username" placeholder="Usuario" required autofocus>
+            </div>
+            <div class="form-group">
+                <input type="password" name="password" placeholder="Contraseña" required>
+            </div>
+            <button type="submit" class="btn-submit">Ingreso al Sistema</button>
+        </form>
+
+        <p class="footer-note">
+            Acceso restringido según nivel de privilegios.<br>
+            ¿Problemas de acceso? Contacte al <span>Administrador</span>.
+        </p>
+    </div>
+</body>
+</html>

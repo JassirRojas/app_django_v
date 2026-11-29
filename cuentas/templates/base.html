@@ -3,19 +3,126 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sistema de Gestión</title>
-    <!-- Aquí luego conectaremos Vite.js y CSS -->
+    <title>NexoWISP - Panel de Control</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+        body {
+            min-height: 100vh;
+            background: radial-gradient(circle at 20% 20%, #16324f 0%, #0b192c 55%, #060d17 100%);
+            color: #e2e8f0;
+            display: flex;
+            flex-direction: column;
+        }
+        .navbar {
+            background: rgba(15, 23, 42, 0.85);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(148, 163, 184, 0.2);
+            padding: 16px 32px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .brand {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: #38bdf8;
+            letter-spacing: 0.5px;
+        }
+        .user-controls {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            font-size: 0.9rem;
+        }
+        .user-badge {
+            background: rgba(56, 189, 248, 0.12);
+            border: 1px solid rgba(56, 189, 248, 0.35);
+            color: #7dd3fc;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-weight: 500;
+        }
+        .btn-logout {
+            color: #f87171;
+            text-decoration: none;
+            font-weight: 600;
+            padding: 6px 14px;
+            border: 1px solid rgba(248, 113, 113, 0.4);
+            border-radius: 6px;
+            transition: all 0.2s;
+        }
+        .btn-logout:hover {
+            background: rgba(239, 68, 68, 0.2);
+            color: #fecaca;
+        }
+        .main-content {
+            flex: 1;
+            max-width: 1000px;
+            width: 100%;
+            margin: 40px auto;
+            padding: 0 24px;
+        }
+        .page-header {
+            margin-bottom: 24px;
+        }
+        .page-header h2 {
+            font-size: 1.6rem;
+            color: #f8fafc;
+            margin-bottom: 6px;
+        }
+        .page-header p {
+            color: #94a3b8;
+            font-size: 0.92rem;
+        }
+        .role-card {
+            background: rgba(15, 23, 42, 0.72);
+            backdrop-filter: blur(12px);
+            border-radius: 12px;
+            padding: 24px 28px;
+            margin-bottom: 20px;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
+        }
+        .role-admin {
+            border: 1px solid rgba(248, 113, 113, 0.45);
+            border-left: 5px solid #ef4444;
+        }
+        .role-gestor {
+            border: 1px solid rgba(56, 189, 248, 0.45);
+            border-left: 5px solid #0ea5e9;
+        }
+        .role-usuario {
+            border: 1px solid rgba(52, 211, 153, 0.45);
+            border-left: 5px solid #10b981;
+        }
+        .role-card h3 {
+            font-size: 1.15rem;
+            margin-bottom: 8px;
+            color: #f8fafc;
+        }
+        .role-card p {
+            color: #cbd5e1;
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+    </style>
 </head>
 <body>
-    <header>
-        <h2>Aplicación Web - Desarrollo I</h2>
+    <nav class="navbar">
+        <div class="brand">NexoWISP • Operaciones</div>
         {% if user.is_authenticated %}
-            <p>Bienvenido, {{ user.username }} | <a href="{% url 'logout' %}">Cerrar Sesión</a></p>
+        <div class="user-controls">
+            <span class="user-badge">Operador: {{ user.username }}</span>
+            <a href="{% url 'logout' %}" class="btn-logout">Cerrar Sesión</a>
+        </div>
         {% endif %}
-    </header>
+    </nav>
 
-    <main>
-        <!-- Aquí se inyectará el contenido de las otras páginas -->
+    <main class="main-content">
         {% block content %}{% endblock %}
     </main>
 </body>

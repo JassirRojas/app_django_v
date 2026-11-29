@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin NexoWISP - Acceso</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+        body {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: radial-gradient(circle at 20% 20%, #16324f 0%, #0b192c 55%, #060d17 100%);
+            color: #e2e8f0;
+        }
+        .login-container {
+            width: 100%;
+            max-width: 390px;
+            padding: 40px 32px;
+            background: rgba(15, 23, 42, 0.78);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(56, 189, 248, 0.3);
+            border-radius: 14px;
+            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.6);
+            text-align: center;
+        }
+        .badge-admin {
+            display: inline-block;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #38bdf8;
+            background: rgba(56, 189, 248, 0.12);
+            border: 1px solid rgba(56, 189, 248, 0.35);
+            padding: 4px 12px;
+            border-radius: 20px;
+            margin-bottom: 14px;
+        }
+        h1 {
+            font-size: 1.35rem;
+            color: #f8fafc;
+            margin-bottom: 6px;
+        }
+        p.sub {
+            font-size: 0.82rem;
+            color: #94a3b8;
+            margin-bottom: 26px;
+        }
+        .form-group {
+            margin-bottom: 16px;
+        }
+        input[type="text"],
+        input[type="password"] {
+            width: 100%;
+            padding: 13px 16px;
+            background: rgba(15, 23, 42, 0.9);
+            border: 1px solid rgba(148, 163, 184, 0.35);
+            border-radius: 8px;
+            color: #f1f5f9;
+            font-size: 0.95rem;
+            outline: none;
+        }
+        input:focus {
+            border-color: #38bdf8;
+        }
+        .btn-submit {
+            width: 100%;
+            margin-top: 8px;
+            padding: 13px;
+            background: #0284c7;
+            border: none;
+            border-radius: 25px;
+            color: #ffffff;
+            font-size: 0.98rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .btn-submit:hover {
+            background: #0369a1;
+        }
+        .error-msg {
+            background: rgba(239, 68, 68, 0.15);
+            border: 1px solid rgba(239, 68, 68, 0.4);
+            color: #fca5a5;
+            font-size: 0.82rem;
+            padding: 10px;
+            border-radius: 6px;
+            margin-bottom: 16px;
+        }
+    </style>
+</head>
+<body>
+    <div class="login-container">
+        <span class="badge-admin">Núcleo Administrativo</span>
+        <h1>NexoWISP Admin</h1>
+        <p class="sub">Gestión de Red, Roles y Permisos</p>
+
+        {% if form.errors %}
+        <div class="error-msg">
+            Usuario o contraseña incorrectos para cuenta de administrador.
+        </div>
+        {% endif %}
+
+        <form action="{{ app_path }}" method="post">
+            {% csrf_token %}
+            <div class="form-group">
+                <input type="text" name="username" placeholder="Usuario Administrador" required autofocus>
+            </div>
+            <div class="form-group">
+                <input type="password" name="password" placeholder="Contraseña" required>
+            </div>
+            <input type="hidden" name="next" value="{{ next }}">
+            <button type="submit" class="btn-submit">Ingresar al Panel</button>
+        </form>
+    </div>
+</body>
+</html>
