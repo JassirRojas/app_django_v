@@ -1,2 +1,5 @@
 Django>=4.1,<4.2
 django-vite
+djangorestframework
+django-cors-headers
+drf-spectacular

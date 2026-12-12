@@ -34,6 +34,12 @@ INSTALLED_APPS = [
     'django.contrib.messages',
     'django.contrib.staticfiles',
     'django_vite',
+    'rest_framework',
+    'rest_framework.authtoken',
+    'corsheaders',
+    'drf_spectacular',
+    'planes',
+    'clientes',
 ]
 
 STATIC_ROOT = BASE_DIR / "staticfiles"
@@ -44,10 +50,49 @@ DJANGO_VITE = {
     }
 }
 
+# ==============================================================================
+# CONFIGURACIÓN DE DJANGO REST FRAMEWORK (DRF)
+# Define la autenticación por Token, permisos base y el generador de esquemas
+# ==============================================================================
+REST_FRAMEWORK = {
+    # Esquema de autenticación sin estado mediante Token en cabecera HTTP
+    'DEFAULT_AUTHENTICATION_CLASSES': [
+        'rest_framework.authentication.TokenAuthentication',
+        'rest_framework.authentication.SessionAuthentication',
+    ],
+    # Por defecto, cualquier endpoint requiere que el usuario esté autenticado
+    'DEFAULT_PERMISSION_CLASSES': [
+        'rest_framework.permissions.IsAuthenticated',
+    ],
+    # Conector para generar la documentación OpenAPI 3.0 con drf-spectacular
+    'DEFAULT_SCHEMA_CLASS': 'drf_spectacular.openapi.AutoSchema',
+}
+
+# ==============================================================================
+# CONFIGURACIÓN DE CORS (CROSS-ORIGIN RESOURCE SHARING)
+# Autoriza las peticiones HTTP provenientes del servidor de desarrollo Vite.js
+# ==============================================================================
+CORS_ALLOWED_ORIGINS = [
+    "http://localhost:5173",
+    "http://127.0.0.1:5173",
+]
+
+# ==============================================================================
+# CONFIGURACIÓN DE DOCUMENTACIÓN INTERACTIVA (SWAGGER / OPENAPI)
+# Metadatos técnicos de la API REST de NexoWISP
+# ==============================================================================
+SPECTACULAR_SETTINGS = {
+    'TITLE': 'NexoWISP API REST',
+    'DESCRIPTION': 'Documentación oficial de los servicios RESTful para la gestión de cuentas, planes de internet y abonados de NexoWISP.',
+    'VERSION': '1.0.0',
+    'SERVE_INCLUDE_SCHEMA': False,
+}
+
 LOGIN_REDIRECT_URL = 'dashboard'
 LOGOUT_REDIRECT_URL = 'login'
 
 MIDDLEWARE = [
+    'corsheaders.middleware.CorsMiddleware',
     'django.middleware.security.SecurityMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
     'django.middleware.common.CommonMiddleware',
