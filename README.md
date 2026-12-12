@@ -1,18 +1,36 @@
-# Desarrollo de Aplicaciones I - Proyecto Web
+# NexoWISP — Sistema de Gestión Operativa y Control de Acceso
 
-## Metodología de Desarrollo en V: Rama Descendente (Fase de Verificación)
+Aplicación web desarrollada bajo la **Metodología en V** para el subproyecto **Desarrollo de Aplicaciones I** (Ingeniería en Informática — UNELLEZ).
 
-Este proyecto sigue la fase descendente de la Metodología en V, la cual garantiza que cada etapa de diseño y análisis tenga su respectiva fase de prueba en la rama ascendente. A continuación se describe cada paso aplicado al proyecto:
+**Autor:** Jassir Rojas
 
-* **Análisis de Requisitos (Requirement Gathering):** Se definen las necesidades del usuario y las funcionalidades del sistema. En nuestro caso, se establecen los privilegios de acceso y la necesidad de gestionar usuarios mediante roles definidos.
-* **Análisis del Sistema (System Analysis):** Se especifica el comportamiento general del software y la arquitectura funcional, definiendo cómo interactuará el backend con las vistas de los distintos usuarios.
-* **Diseño de Software / Arquitectura (Software Design):** Se definen los componentes principales, interfaces y tecnologías del stack, el cual estará conformado por Python, Django, Vite.js y Docker para la virtualización.
-* **Diseño de Módulos (Module Design):** Se detallan la lógica interna, algoritmos y modelos de datos de cada aplicación o módulo. Aquí estructuramos la APP de registro, el inicio de sesión y la configuración del panel de administración (Django Admin).
-* **Punto de Inflexión:** Transición de la planificación pura a la ejecución técnica.
-* **Codificación (Coding):** Construcción del código fuente y desarrollo del proyecto, comenzando por la inicialización de contenedores y configuración del framework.
-## Cómo ejecutar este proyecto
-Este proyecto está virtualizado con Docker para garantizar que el entorno sea idéntico en cualquier máquina.
+---
 
-1. Asegúrate de tener Docker Desktop ejecutándose.
-2. Abre la terminal en la raíz del proyecto y ejecuta: `docker-compose up --build`
-3. Accede al sistema desde tu navegador en: `http://localhost:8000`
+## Arquitectura del Proyecto
+
+El sistema implementa una arquitectura desacoplada Cliente-Servidor contenerizada:
+
+- **Backend (Django 4.1 + Django REST Framework):** API RESTful modular con autenticación por Token (`TokenAuthentication`), control de acceso basado en roles (RBAC) y documentación interactiva OpenAPI 3.0 / Swagger UI (`drf-spectacular`).
+- **Frontend (Vite.js):** Interfaz reactiva que consume los endpoints REST de forma asíncrona enviando las cabeceras de autorización y CORS.
+- **Infraestructura:** Contenerización mediante Docker y Docker Compose (`Python 3.10-slim`).
+
+### Aplicaciones Modulares (Apps Django)
+1. **`cuentas`:** Gestión de autenticación, emisión de tokens (`/api/auth/login/`), consulta de perfil (`/api/auth/perfil/`) y roles (*Administrador, Gestor, Usuario, Visitante*).
+2. **`planes`:** Catálogo de planes de internet con operaciones CRUD completas (`/api/planes/`).
+3. **`clientes`:** Administración de abonados WISP y asignación de planes (`/api/clientes/`).
+
+---
+
+## Documentación Arquitectónica (Metodología en V)
+
+- **Módulo I (Arquitectura Base y Roles):** [`docs/infografia.pdf`](docs/infografia.pdf)
+- **Módulo II (Diseño de Apps como APIs REST, Seguridad y CRUD):** [`docs/infografia_modulo2.pdf`](docs/infografia_modulo2.pdf)
+
+---
+
+## Guía de Despliegue Local
+
+### 1. Levantar el Backend en Docker (Puerto 8000)
+```bash
+docker-compose up -d --build
+docker-compose exec web python manage.py migrate
